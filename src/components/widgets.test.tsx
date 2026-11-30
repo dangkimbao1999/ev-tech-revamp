@@ -83,7 +83,7 @@ test('ProductTabs shows one panel at a time', () => {
 })
 
 test('BuyBox asks for a quote and links Zalo', () => {
-  ui(<BuyBox name="Má phanh" hotline="0942.922.000" zalo="https://zalo.me/0942922000" />)
+  ui(<BuyBox name="Má phanh" hotlines={["0942.922.000"]} zalo="https://zalo.me/0942922000" />)
   fireEvent.click(within(document.querySelector<HTMLElement>('.pd-buy')!).getByText('Liên hệ báo giá'))
   expect(decodeURIComponent(nav.push.mock.calls[0][0])).toBe('/lien-he?msg=Tôi cần báo giá: Má phanh.#cform')
   expect(screen.getByText('Zalo tư vấn').getAttribute('href')).toBe('https://zalo.me/0942922000')

@@ -464,7 +464,10 @@ header.site.scrolled .hdr-top{padding-block:8px}
 .hot-ic svg{width:18px;height:18px}
 .hot:hover .hot-ic{background:var(--green);color:#fff;transform:rotate(-12deg)}
 .hot-t small{display:block;font-size:10px;line-height:14px;color:var(--text-muted);font-weight:500}
-.hot-t b{font-size:14px;line-height:20px;color:var(--navy);font-variant-numeric:tabular-nums}
+.hot-t small{line-height:12px}
+.hot-t b{display:block;font-size:13px;line-height:17px;color:var(--navy);font-variant-numeric:tabular-nums}
+.hot-caret{width:14px;height:14px;flex:none;color:var(--text-muted);transition:transform .3s var(--ease)}
+.hot[aria-expanded="true"] .hot-caret{transform:rotate(180deg)}
 .pill-link{padding:6px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line-accent);color:var(--blue);font-weight:700;font-size:12px;line-height:16px;transition:background .2s,color .2s,transform .25s var(--spring)}
 .pill-link:hover{background:var(--blue);color:#fff;transform:translateY(-2px)}
 .hdr-nav{border-top:1px solid var(--line)}
@@ -926,4 +929,36 @@ header.site.scrolled .hdr-top{padding-block:8px}
   .fab-b{width:46px;height:46px}.fab-b svg{width:22px;height:22px}.fab-b b{font-size:12px}
   .totop{left:calc(12px + env(safe-area-inset-left,0px));right:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:44px;height:44px}
   .toasts{top:calc(12px + env(safe-area-inset-top,0px));bottom:auto;width:calc(100% - 32px)}
+}
+
+/* ---------- Dropdown chọn số hotline (desktop) / bottom sheet (điện thoại) ---------- */
+.btn .nums{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:20px;font-variant-numeric:tabular-nums}
+.btn.two{padding-block:8px;gap:14px}
+.trust .ib[aria-haspopup]{cursor:pointer}
+.ppop{position:fixed;left:0;top:0;z-index:85;width:248px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-hover);text-align:left;animation:ppop-in .22s var(--ease)}
+@keyframes ppop-in{from{opacity:0;transform:translateY(6px)}}
+.ppop small{display:block;padding:4px 8px 8px;font-size:12px;line-height:18px;font-weight:600;color:var(--text-2)}
+.ppop-it{display:flex;align-items:center;gap:10px;width:100%;padding:8px;border-radius:10px;text-align:left;transition:background .2s}
+.ppop-it:hover,.ppop-it:focus-visible{background:var(--brand-subtle)}
+.ppop-ic{width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--brand-subtle);color:var(--indigo)}
+.ppop-ic svg{width:17px;height:17px}
+.ppop-it b{flex:1;font-size:16px;line-height:24px;color:var(--navy);font-variant-numeric:tabular-nums}
+.ppop-act{width:32px;height:32px;flex:none;border-radius:8px;display:grid;place-items:center;color:var(--indigo);transition:background .2s,color .2s}
+.ppop-act svg{width:18px;height:18px}
+.ppop-it.done .ppop-act{background:var(--green);color:#fff}
+.ppop-it.done .ppop-act svg{animation:pop .45s var(--spring)}
+.ppop-scrim,.ppop .t-touch{display:none}
+@keyframes ppop-up{from{transform:translateY(105%)}}
+@media (max-width:760px), (hover:none) and (pointer:coarse){
+  .ppop-scrim{display:block;position:fixed;inset:0;z-index:84;background:rgba(8,15,38,.5)}
+  .ppop{left:0!important;right:0;top:auto!important;bottom:0;width:auto;max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:10px;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));border:0;border-radius:24px 24px 0 0;box-shadow:0 -12px 40px rgba(8,15,38,.2);animation:ppop-up .3s var(--ease)}
+  .ppop small{font-size:14px;line-height:20px;padding:0 4px}
+  .ppop-it{min-height:64px;padding:8px 8px 8px 14px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line)}
+  .ppop-it:active{background:var(--brand-subtle)}
+  .ppop-it b{font-size:18px;line-height:28px}
+  .ppop-act{width:48px;height:48px;border-radius:12px;background:var(--g-green);color:#fff}
+  .ppop-act svg{width:22px;height:22px}
+  .ppop .t-mouse{display:none}
+  .ppop .t-touch{display:inline}
+  .ppop-act .t-touch{display:block}
 }

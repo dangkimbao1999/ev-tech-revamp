@@ -1,7 +1,8 @@
 'use client'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import type { Card } from '@/lib/data'
 import { fmt } from '@/lib/fmt'
 
@@ -80,6 +81,16 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     [toast],
   )
   const closeModal = useCallback(() => setModal(null), [])
+
+  // Zalo links open a new tab on desktop; on phones follow the link in place so the OS hands zalo.me to the Zalo app.
+  useEffect(() => {
+    const z = (e: MouseEvent) => {
+      const a = (e.target as Element).closest?.('a[href^="https://zalo.me/"]')
+      if (a && matchMedia(TOUCH).matches) a.removeAttribute('target')
+    }
+    document.addEventListener('click', z, true)
+    return () => document.removeEventListener('click', z, true)
+  }, [])
 
   const store: Store = {
     askQuote: (name) => {
@@ -175,21 +186,88 @@ function QuickView({ m, close }: { m: { c: Card; quote: boolean } | null; close:
 }
 
 /** Hotline link: opens the phone's dialer on mobile; on desktop copies the number. */
-export function PhoneBtn({ num, className, label, children }: { num: string; className?: string; label?: string; children?: React.ReactNode }) {
+export function PhoneBtn({ num, className, label, children, onDone }: { num: string; className?: string; label?: string; children?: React.ReactNode; onDone?: (copied: boolean) => void }) {
   const { copy } = useStore()
   return (
     <a
       className={className}
       href={`tel:${num.replace(/\D/g, '')}`}
       aria-label={label}
-      onClick={(e) => {
-        if (matchMedia(TOUCH).matches) return
+      onClick={async (e) => {
+        if (matchMedia(TOUCH).matches) return onDone?.(false)
         e.preventDefault()
-        void copy(num)
+        if (await copy(num)) onDone?.(true)
       }}
     >
       {children ?? num}
     </a>
+  )
+}
+
+/** Several hotlines: opens a number picker (dropdown on desktop, bottom sheet on phones). Picking a number = PhoneBtn: copy on desktop, dial on phones. */
+export function HotlineBtn({ nums, className, label, up, children }: { nums: (string | null | undefined)[]; className?: string; label?: string; up?: boolean; children: React.ReactNode }) {
+  const list = nums.filter((n): n is string => !!n)
+  const [open, setOpen] = useState(false)
+  const [done, setDone] = useState<string | null>(null)
+  const btn = useRef<HTMLButtonElement>(null)
+  const pop = useRef<HTMLDivElement>(null)
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
+
+  useLayoutEffect(() => {
+    const p = pop.current, b = btn.current
+    if (!open || !p || !b || matchMedia(TOUCH).matches) return
+    const r = b.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight, vw = document.documentElement.clientWidth, gap = 10
+    const fit = (v: number, max: number) => Math.max(8, Math.min(v, max - 8))
+    const above = r.top - h - gap, below = r.bottom + gap
+    const [x, y] = b.closest('.fab')
+      ? [r.left - w - gap, r.bottom - h]
+      : [r.left + Math.min(r.width, w) / 2 - w / 2, up ? (above >= 8 ? above : below) : below + h <= innerHeight - 8 ? below : above]
+    p.style.left = fit(x, vw - w) + 'px'
+    p.style.top = fit(y, innerHeight - h) + 'px'
+  }, [open, up])
+
+  useEffect(() => {
+    if (!open) return
+    const close = () => setOpen(false)
+    const out = (e: PointerEvent) => !pop.current?.contains(e.target as Node) && !btn.current?.contains(e.target as Node) && close()
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && (close(), btn.current?.focus())
+    const scroll = () => !matchMedia(TOUCH).matches && close()
+    document.addEventListener('pointerdown', out)
+    addEventListener('keydown', esc)
+    addEventListener('scroll', scroll, { passive: true })
+    return () => {
+      clearTimeout(timer.current)
+      document.removeEventListener('pointerdown', out)
+      removeEventListener('keydown', esc)
+      removeEventListener('scroll', scroll)
+    }
+  }, [open])
+
+  if (list.length < 2) return <PhoneBtn num={list[0] ?? ''} className={className} label={label}>{children}</PhoneBtn>
+  return (
+    <>
+      <button ref={btn} type="button" className={className} aria-label={label} aria-haspopup="true" aria-expanded={open} onClick={() => { setDone(null); setOpen(!open) }}>
+        {children}
+      </button>
+      {open &&
+        createPortal(
+          <>
+            <div className="ppop-scrim" onClick={() => setOpen(false)} />
+            <div className="ppop" ref={pop} role="group" aria-label="Chọn số hotline">
+              <small><span className="t-mouse">Chọn số để sao chép</span><span className="t-touch">Chọn số để gọi</span></small>
+              {list.map((n) => (
+                <PhoneBtn key={n} num={n} className={`ppop-it ${done === n ? 'done' : ''}`} label={`Liên hệ ${n}`}
+                  onDone={(copied) => { setDone(n); timer.current = setTimeout(() => setOpen(false), copied ? 1200 : 400) }}>
+                  <span className="ppop-ic"><Ic id="phone" /></span>
+                  <b>{n}</b>
+                  <span className="ppop-act" aria-hidden="true"><Ic id={done === n ? 'check' : 'copy'} cls="t-mouse" /><Ic id="phone" cls="t-touch" /></span>
+                </PhoneBtn>
+              ))}
+            </div>
+          </>,
+          document.body,
+        )}
+    </>
   )
 }
 
@@ -210,21 +288,23 @@ function ToTop() {
   )
 }
 
-export function CopyBtn({ text, className = 'copy', children }: { text: string; className?: string; children?: React.ReactNode }) {
+export function CopyBtn({ text, className = 'copy', label, children }: { text: string; className?: string; label?: string; children?: React.ReactNode | ((done: boolean) => React.ReactNode) }) {
   const { copy } = useStore()
   const [done, setDone] = useState(false)
   return (
     <button
       type="button"
       className={`${className} ${done ? 'done' : ''}`}
+      aria-label={label}
+      title={label}
       onClick={async () => {
-        if ((await copy(text)) && !children) {
+        if (await copy(text)) {
           setDone(true)
           setTimeout(() => setDone(false), 1600)
         }
       }}
     >
-      {children ?? (done ? 'Đã chép' : 'Sao chép')}
+      {typeof children === 'function' ? children(done) : (children ?? (done ? 'Đã chép' : 'Sao chép'))}
     </button>
   )
 }
