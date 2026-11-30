@@ -288,7 +288,7 @@ function ToTop() {
   )
 }
 
-export function CopyBtn({ text, className = 'copy', label, children }: { text: string; className?: string; label?: string; children?: React.ReactNode | ((done: boolean) => React.ReactNode) }) {
+export function CopyBtn({ text, className = 'copy', label, children }: { text: string; className?: string; label?: string; children?: React.ReactNode }) {
   const { copy } = useStore()
   const [done, setDone] = useState(false)
   return (
@@ -304,7 +304,7 @@ export function CopyBtn({ text, className = 'copy', label, children }: { text: s
         }
       }}
     >
-      {typeof children === 'function' ? children(done) : (children ?? (done ? 'Đã chép' : 'Sao chép'))}
+      {children ?? (done ? 'Đã chép' : 'Sao chép')}
     </button>
   )
 }

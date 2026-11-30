@@ -962,3 +962,9 @@ header.site.scrolled .hdr-top{padding-block:8px}
   .ppop .t-touch{display:inline}
   .ppop-act .t-touch{display:block}
 }
+.social button .i-done,.social button.done .i-idle{display:none}
+.social button.done .i-done{display:block}
+.social button{width:44px;height:44px;flex:none;display:grid;place-items:center;padding:0;border-radius:999px;background:var(--white-10);color:inherit;transition:background .2s,color .2s,transform .3s var(--spring)}
+.social button svg{width:20px;height:20px}
+.social button:hover{background:#fff;color:var(--navy);transform:translateY(-3px)}
+.social button.done,.social button.done:hover{background:var(--green);color:#fff}
