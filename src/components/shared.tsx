@@ -198,7 +198,6 @@ export async function Footer() {
           <div className="f-col">
             <h4>Dành cho khách hàng</h4>
             <Link href={vehicles[0] ? `/dong-xe/${vehicles[0].slug}` : '/san-pham'}>Phụ tùng theo xe</Link>
-            <Link href="/lien-he?msg=hybrid">Phụ tùng Hybrid</Link>
             <Link href="/san-pham">Tra cứu phụ tùng</Link>
             <Link href="/lien-he">Tra cứu bảo hành</Link>
           </div>
