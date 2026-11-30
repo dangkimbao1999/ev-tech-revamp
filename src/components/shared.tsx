@@ -190,7 +190,7 @@ export async function Footer() {
               })}
               {s.website && (
                 <CopyBtn text={`https://${s.website.replace(/^https?:\/\//, '').replace(/\/$/, '')}/`} className="" label="Sao chép link website">
-                  {(done) => <Ic id={done ? 'check' : 'globe'} />}
+                  <Ic id="globe" cls="i-idle" /><Ic id="check" cls="i-done" />
                 </CopyBtn>
               )}
             </div>
