@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import type { Where } from 'payload'
-import { countArticles, db, getNav, getSettings, mediaUrl, PAGE_SIZE, socialsOf, SORTS, toCard, zaloUrl } from '@/lib/data'
+import { countArticles, db, getNav, getSettings, mediaUrl, PAGE_SIZE, socialsOf, SORTS, toCard, zaloOf } from '@/lib/data'
 import { CopyBtn, HotlineBtn, Ic, PhoneBtn, ProductCard } from './store'
 import { Catbar, SortSelect } from './widgets'
 
@@ -29,14 +29,14 @@ export const Tel = ({ text }: { text: string }) => (
   </>
 )
 
-export const Trust = ({ ic, t, d, copy, zalo }: { ic: string; t: string; d: string; copy?: string; zalo?: boolean }) => {
+export const Trust = ({ ic, t, d, copy, zalo }: { ic: string; t: string; d: string; copy?: string; zalo?: string }) => {
   const ph = zalo ? null : d.match(PHONE_RE)
   return (
     <div className={`trust ${ph ? 'is-phone' : ''}`}>
       {ph ? (
         <HotlineBtn className="ib" nums={ph} up label={`${t}: chọn số để liên hệ`}><Ic id={ic} /></HotlineBtn>
       ) : zalo ? (
-        <a className="ib" href={zaloUrl(copy || d)} target="_blank" rel="noopener noreferrer" aria-label="Chat Zalo"><Ic id={ic} /></a>
+        <a className="ib" href={zalo} target="_blank" rel="noopener noreferrer" aria-label="Chat Zalo"><Ic id={ic} /></a>
       ) : (
         <span className="ib"><Ic id={ic} /></span>
       )}
@@ -235,7 +235,7 @@ export async function Fab() {
   return (
     <div className="fab" role="group" aria-label="Liên hệ nhanh">
       {fb && <a className="fab-b mess" href={fb} target="_blank" rel="noopener noreferrer" aria-label="Chat Messenger"><Ic id="chat" /><span className="fab-tip">Chat Messenger</span></a>}
-      <a className="fab-b zalo" href={zaloUrl(s.hotline)} target="_blank" rel="noopener noreferrer" aria-label="Chat Zalo"><b>Zalo</b><span className="fab-tip">Chat Zalo</span></a>
+      <a className="fab-b zalo" href={zaloOf(s)} target="_blank" rel="noopener noreferrer" aria-label="Chat Zalo"><b>Zalo</b><span className="fab-tip">Chat Zalo</span></a>
       <HotlineBtn className="fab-b call" nums={hotlines(s)} label={`Liên hệ hotline ${hotlines(s).join(' hoặc ')}`}><Ic id="phone" /><span className="fab-tip">Hotline</span></HotlineBtn>
     </div>
   )

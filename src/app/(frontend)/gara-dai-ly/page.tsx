@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { GaraForm } from '@/components/forms'
 import { Arr, Ck, Crumb, SecHead, Trust } from '@/components/shared'
 import { Ic } from '@/components/store'
-import { getSettings } from '@/lib/data'
+import { getSettings, zaloOf } from '@/lib/data'
 import { seo } from '@/lib/seo'
 
 export const metadata = seo('/gara-dai-ly', 'Dành cho Gara & Đại lý', 'Chính sách giá sỉ, chiết khấu và hỗ trợ kỹ thuật cho gara, đại lý phụ tùng xe điện. Đăng ký trở thành đối tác EVTECH.', '/img/hero-gara.jpg')
@@ -75,7 +75,7 @@ export default async function Gara({ searchParams }: { searchParams: Promise<{ l
             <div className="infocard" id="consult">
               <div className="h5 navy">Cần tư vấn nhanh?</div>
               <Trust ic="phone" t="Hotline" d={[s.hotline, s.hotline2].filter(Boolean).join(' – ')} copy={s.hotline!} />
-              <Trust ic="headset" t="Zalo" d={s.hotline!} copy={s.hotline!} zalo />
+              <Trust ic="headset" t="Zalo" d={s.hotline!} copy={s.hotline!} zalo={zaloOf(s)} />
               <Trust ic="mail" t="Email" d={s.email!} copy={s.email!} />
               <Trust ic="clock" t="Thời gian làm việc" d={s.hours!} />
             </div>

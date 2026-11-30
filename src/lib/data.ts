@@ -45,6 +45,9 @@ export const socialsOf = (s: { hotline?: string | null; socials?: { label: strin
   return [...out.values()]
 }
 
+/** The one Zalo link every Zalo button uses: the CMS "Zalo" social link if set, else zalo.me/<hotline>. */
+export const zaloOf = (s: Parameters<typeof socialsOf>[0]) => socialsOf(s).find((x) => x.label.toLowerCase() === 'zalo')!.url
+
 export const getNav = cache(async () => {
   const p = await db()
   const [vehicles, systems] = await Promise.all([

@@ -1,7 +1,7 @@
 import { beforeEach, expect, test } from 'vitest'
 import { catalog, fakePayload, PRODUCT, SETTINGS } from '@/test/helpers'
 import { usePayload } from '@/test/payload-slot'
-import { andWhere, countArticles, getNav, getSettings, mediaUrl, socialsOf, SORTS, toCard } from './data'
+import { andWhere, countArticles, getNav, getSettings, mediaUrl, socialsOf, SORTS, toCard, zaloOf } from './data'
 
 beforeEach(() => {
   usePayload(fakePayload(catalog(), SETTINGS))
@@ -42,4 +42,9 @@ test('socials: real defaults, CMS http links override by label, placeholders ign
     TikTok: 'https://www.tiktok.com/@evtech.vn',
     Shopee: 'https://shopee.vn/evtech',
   })
+})
+
+test('zaloOf: every Zalo button uses the CMS Zalo link when set, else zalo.me/<hotline>', () => {
+  expect(zaloOf({ hotline: '0942.922.000' })).toBe('https://zalo.me/0942922000')
+  expect(zaloOf({ hotline: '0942.922.000', socials: [{ label: 'Zalo', url: 'https://zalo.me/1234567890123' }] })).toBe('https://zalo.me/1234567890123')
 })
