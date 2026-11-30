@@ -44,7 +44,7 @@ test('Services lists CMS pages plus contact', async () => {
 
 test('Help and CtaBand use the hotline from settings', async () => {
   expect(textOf(await Help())).toContain('0942.922.000')
-  expect(textOf(await CtaBand())).toContain('Gọi 0942.922.000')
+  expect(textOf(await CtaBand())).toContain('0942.922.000')
 })
 
 test('Footer shows company contacts and hides "Bài viết" when there are none', async () => {

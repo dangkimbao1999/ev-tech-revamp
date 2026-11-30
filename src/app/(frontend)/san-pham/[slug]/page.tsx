@@ -138,7 +138,7 @@ export default async function ProductPage({ params }: Props) {
           {p.price ? <div className="price"><small>Giá tham khảo</small><b className="pd-price">{fmt(p.price)}</b></div> : null}
           <Spec rows={specs.filter((x) => x[0] !== 'Nhóm phụ tùng')} />
           <p className="b-sm tm" style={{ margin: 0 }}>* Thông số mang tính tham khảo, vui lòng liên hệ để được tư vấn chính xác theo số khung xe.</p>
-          <BuyBox name={p.name} hotline={s.hotline!} zalo={zaloUrl(s.hotline)} />
+          <BuyBox name={p.name} hotlines={[s.hotline, s.hotline2]} zalo={zaloUrl(s.hotline)} />
         </div>
         <aside className="pd-aside">
           <Trust ic="headset" t="Tư vấn kỹ thuật" d={s.hotline!} />

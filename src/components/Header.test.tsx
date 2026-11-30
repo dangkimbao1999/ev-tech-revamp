@@ -38,7 +38,7 @@ test('shows "Bài viết" when articles exist and marks the active section', () 
 test('header has no quote cart, only the hotline', () => {
   ui()
   expect(screen.queryByLabelText('Danh sách báo giá')).toBeNull()
-  expect(screen.getAllByLabelText(/Liên hệ 0942/).length).toBeGreaterThan(0)
+  expect(screen.getAllByLabelText(/Liên hệ hotline 0942/).length).toBeGreaterThan(0)
 })
 
 test('search suggests vehicles and products from the API', async () => {

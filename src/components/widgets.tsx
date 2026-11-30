@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Card } from '@/lib/data'
-import { Ic, PhoneBtn, ProductCard, useStore } from './store'
+import { HotlineBtn, Ic, ProductCard, useStore } from './store'
 
 /** Moving underline/pill under the active tab, like the prototype. */
 function useIndicator(active: unknown, offset = 0) {
@@ -227,7 +227,7 @@ export function ProductTabs({ labels, panels }: { labels: string[]; panels: Reac
   )
 }
 
-export function BuyBox({ name, hotline, zalo }: { name: string; hotline: string; zalo: string }) {
+export function BuyBox({ name, hotlines, zalo }: { name: string; hotlines: (string | null | undefined)[]; zalo: string }) {
   const { askQuote } = useStore()
   return (
     <>
@@ -236,7 +236,7 @@ export function BuyBox({ name, hotline, zalo }: { name: string; hotline: string;
       </div>
       <div className="pd-sec">
         <a className="btn outline" href={zalo} target="_blank" rel="noopener noreferrer">Zalo tư vấn</a>
-        <PhoneBtn className="btn outline" num={hotline}><Ic id="phone" />Gọi tư vấn</PhoneBtn>
+        <HotlineBtn className="btn outline" nums={hotlines}><Ic id="phone" />Gọi tư vấn</HotlineBtn>
       </div>
     </>
   )

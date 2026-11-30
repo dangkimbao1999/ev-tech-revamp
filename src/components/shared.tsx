@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import type { Where } from 'payload'
 import { countArticles, db, getNav, getSettings, mediaUrl, PAGE_SIZE, socialsOf, SORTS, toCard, zaloUrl } from '@/lib/data'
-import { CopyBtn, Ic, PhoneBtn, ProductCard } from './store'
+import { CopyBtn, HotlineBtn, Ic, PhoneBtn, ProductCard } from './store'
 import { Catbar, SortSelect } from './widgets'
 
 export const Arr = () => <Ic id="arrow" cls="arr" />
@@ -20,6 +20,7 @@ export const SecHead = ({ ov, t, h, desc, center, h1 }: { ov: string; t: string;
 }
 
 const PHONE_RE = /0\d{3}\.\d{3}\.\d{3}/g
+const hotlines = (s: { hotline?: string | null; hotline2?: string | null }) => [s.hotline, s.hotline2].filter((n): n is string => !!n)
 
 /** Phone numbers in text become tap-to-call/copy buttons. */
 export const Tel = ({ text }: { text: string }) => (
@@ -29,11 +30,11 @@ export const Tel = ({ text }: { text: string }) => (
 )
 
 export const Trust = ({ ic, t, d, copy, zalo }: { ic: string; t: string; d: string; copy?: string; zalo?: boolean }) => {
-  const ph = !zalo && (copy || d).match(PHONE_RE)?.[0]
+  const ph = zalo ? null : d.match(PHONE_RE)
   return (
     <div className={`trust ${ph ? 'is-phone' : ''}`}>
       {ph ? (
-        <PhoneBtn className="ib" num={ph} label={`${t}: liên hệ ${ph}`}><Ic id={ic} /></PhoneBtn>
+        <HotlineBtn className="ib" nums={ph} up label={`${t}: chọn số để liên hệ`}><Ic id={ic} /></HotlineBtn>
       ) : zalo ? (
         <a className="ib" href={zaloUrl(copy || d)} target="_blank" rel="noopener noreferrer" aria-label="Chat Zalo"><Ic id={ic} /></a>
       ) : (
@@ -43,7 +44,7 @@ export const Trust = ({ ic, t, d, copy, zalo }: { ic: string; t: string; d: stri
         <div className="tt">{t}</div>
         <div className="td">{ph ? <Tel text={d} /> : d}</div>
       </div>
-      {copy && <CopyBtn text={copy} />}
+      {copy && !ph && <CopyBtn text={copy} />}
     </div>
   )
 }
@@ -76,18 +77,20 @@ export async function Services() {
 
 export async function Help() {
   const s = await getSettings()
+  const nums = hotlines(s)
   return (
     <div className="help">
       <Ic id="headset" cls="big" />
       <div className="h6">Cần tư vấn phụ tùng?</div>
       <p style={{ margin: 0 }}>Gửi số khung hoặc mô tả, kỹ thuật viên sẽ tư vấn đúng mã phụ tùng.</p>
-      <PhoneBtn num={s.hotline!} className="btn white block"><Ic id="phone" />{s.hotline}</PhoneBtn>
+      <HotlineBtn nums={nums} className="btn white block two" label={`Liên hệ hotline ${nums.join(' hoặc ')}`}><Ic id="phone" /><span className="nums">{nums.map((n) => <span key={n}>{n}</span>)}</span></HotlineBtn>
     </div>
   )
 }
 
 export async function CtaBand() {
   const s = await getSettings()
+  const nums = hotlines(s)
   return (
     <section style={{ paddingBottom: 96 }}>
       <div className="wrap">
@@ -97,7 +100,7 @@ export async function CtaBand() {
             <p className="b-lg" style={{ marginBottom: 0 }}>Gửi yêu cầu, EVTECH sẽ tìm đúng mã phụ tùng và báo giá cho bạn trong thời gian sớm nhất.</p>
           </div>
           <div className="actions">
-            <PhoneBtn num={s.hotline!} className="btn white lg"><Ic id="phone" />Gọi {s.hotline}</PhoneBtn>
+            <HotlineBtn nums={nums} className="btn white lg two" label={`Liên hệ hotline ${nums.join(' hoặc ')}`}><Ic id="phone" /><span className="nums">{nums.map((n) => <span key={n}>{n}</span>)}</span></HotlineBtn>
             <Link className="btn green lg" href="/lien-he?msg=find">Gửi yêu cầu<Arr /></Link>
           </div>
         </div>
@@ -185,6 +188,11 @@ export async function Footer() {
                   </a>
                 )
               })}
+              {s.website && (
+                <CopyBtn text={`https://${s.website.replace(/^https?:\/\//, '').replace(/\/$/, '')}/`} className="" label="Sao chép link website">
+                  {(done) => <Ic id={done ? 'check' : 'globe'} />}
+                </CopyBtn>
+              )}
             </div>
           </div>
           <div className="f-col">
@@ -228,7 +236,7 @@ export async function Fab() {
     <div className="fab" role="group" aria-label="Liên hệ nhanh">
       {fb && <a className="fab-b mess" href={fb} target="_blank" rel="noopener noreferrer" aria-label="Chat Messenger"><Ic id="chat" /><span className="fab-tip">Chat Messenger</span></a>}
       <a className="fab-b zalo" href={zaloUrl(s.hotline)} target="_blank" rel="noopener noreferrer" aria-label="Chat Zalo"><b>Zalo</b><span className="fab-tip">Chat Zalo</span></a>
-      <PhoneBtn className="fab-b call" num={s.hotline!} label={`Liên hệ hotline ${s.hotline}`}><Ic id="phone" /><span className="fab-tip">Hotline {s.hotline}</span></PhoneBtn>
+      <HotlineBtn className="fab-b call" nums={hotlines(s)} label={`Liên hệ hotline ${hotlines(s).join(' hoặc ')}`}><Ic id="phone" /><span className="fab-tip">Hotline</span></HotlineBtn>
     </div>
   )
 }

@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { beforeEach, expect, test, vi } from 'vitest'
 import { nav } from '@/test/helpers'
-import { CopyBtn, PhoneBtn, ProductCard, StoreProvider } from './store'
+import { CopyBtn, HotlineBtn, PhoneBtn, ProductCard, StoreProvider } from './store'
 
 const card = { id: 1, slug: 'ma-phanh', name: 'Má phanh VF5', price: 650000, img: '/a.webp', cat: 'Hệ thống phanh', sysSlug: 'he-thong-phanh' }
 const ui = (node: React.ReactNode) => render(<StoreProvider>{node}</StoreProvider>)
@@ -80,4 +80,39 @@ test('CopyBtn copies and confirms', async () => {
   await act(async () => fireEvent.click(screen.getByText('Sao chép')))
   expect(writeText).toHaveBeenCalledWith('0942.922.000')
   expect(screen.getByText('Đã chép')).toBeTruthy()
+})
+
+test('HotlineBtn: picker copies the chosen number on desktop, dials it on phones', async () => {
+  const writeText = vi.fn(async () => {})
+  Object.assign(navigator, { clipboard: { writeText } })
+  touch(false)
+  ui(<HotlineBtn nums={['0942.922.000', '0945.544.000']} label="Hotline">Gọi</HotlineBtn>)
+  fireEvent.click(screen.getByLabelText('Hotline'))
+  const second = screen.getByLabelText('Liên hệ 0945.544.000')
+  expect(second.getAttribute('href')).toBe('tel:0945544000')
+  await act(async () => fireEvent.click(second))
+  expect(writeText).toHaveBeenCalledWith('0945.544.000')
+
+  touch(true)
+  const ev = new MouseEvent('click', { bubbles: true, cancelable: true })
+  await act(async () => void screen.getByLabelText('Liên hệ 0942.922.000').dispatchEvent(ev))
+  expect(ev.defaultPrevented).toBe(false) // tel: → dialer
+  expect(writeText).toHaveBeenCalledTimes(1)
+})
+
+test('HotlineBtn with one number stays a plain hotline link', () => {
+  ui(<HotlineBtn nums={['0942.922.000', null]}>Gọi</HotlineBtn>)
+  expect(screen.getByText('Gọi').getAttribute('href')).toBe('tel:0942922000')
+})
+
+test('Zalo links open in a new tab on desktop, in place (→ Zalo app) on phones', () => {
+  ui(<a href="https://zalo.me/0942922000" target="_blank">Zalo</a>)
+  const a = screen.getByText('Zalo')
+  a.addEventListener('click', (e) => e.preventDefault()) // jsdom can't navigate
+  touch(false)
+  fireEvent.click(a)
+  expect(a.getAttribute('target')).toBe('_blank')
+  touch(true)
+  fireEvent.click(a)
+  expect(a.getAttribute('target')).toBeNull()
 })

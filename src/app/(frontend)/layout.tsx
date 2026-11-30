@@ -51,6 +51,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             vehicles={vehicles.map((v) => ({ name: v.name, slug: v.slug!, img: mediaUrl(v.image) }))}
             systems={systems.map((x) => ({ name: x.name, slug: x.slug! }))}
             hotline={s.hotline!}
+            hotline2={s.hotline2}
             company={s.company!}
             tagline={s.tagline!}
             hasArticles={articleCount > 0}

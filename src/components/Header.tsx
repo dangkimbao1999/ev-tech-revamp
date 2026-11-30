@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { fmt } from '@/lib/fmt'
-import { Ic, PhoneBtn } from './store'
+import { HotlineBtn, Ic } from './store'
 
 type Item = { name: string; slug: string; img?: string | null }
 type Hit = { href: string; name: string; img: string | null; right: string }
@@ -13,7 +13,7 @@ const hi = (t: string, s: string) => {
   return i < 0 ? t : <>{t.slice(0, i)}<mark>{t.slice(i, i + s.length)}</mark>{t.slice(i + s.length)}</>
 }
 
-export function Header({ vehicles, systems, hotline, company, tagline, hasArticles }: { vehicles: Item[]; systems: Item[]; hotline: string; company: string; tagline: string; hasArticles: boolean }) {
+export function Header({ vehicles, systems, hotline, hotline2, company, tagline, hasArticles }: { vehicles: Item[]; systems: Item[]; hotline: string; hotline2?: string | null; company: string; tagline: string; hasArticles: boolean }) {
   const path = usePathname()
   const router = useRouter()
   const [drawer, setDrawer] = useState(false)
@@ -117,10 +117,11 @@ export function Header({ vehicles, systems, hotline, company, tagline, hasArticl
             </div>
           </form>
           <div className="hdr-right">
-            <PhoneBtn num={hotline} className="hot" label={`Liên hệ ${hotline}`}>
+            <HotlineBtn nums={[hotline, hotline2]} className="hot" label={`Liên hệ hotline ${[hotline, hotline2].filter(Boolean).join(' hoặc ')}`}>
               <span className="hot-ic"><Ic id="phone" /></span>
-              <span className="hot-t"><small>Hotline</small><b>{hotline}</b></span>
-            </PhoneBtn>
+              <span className="hot-t"><small>Hotline</small><b>{hotline}</b>{hotline2 && <b>{hotline2}</b>}</span>
+              {hotline2 && <Ic id="down" cls="hot-caret" />}
+            </HotlineBtn>
             <button className="burger" aria-label="Mở menu" aria-expanded={drawer} onClick={() => setDrawer(!drawer)}><span /></button>
           </div>
         </div>
@@ -152,7 +153,7 @@ export function Header({ vehicles, systems, hotline, company, tagline, hasArticl
           {nav.map((n) => (
             <Link key={n.label} className={`dl ${n.on || ''}`} href={n.href} onClick={() => setDrawer(false)}>{n.label}</Link>
           ))}
-          <PhoneBtn num={hotline} className="btn green block">Hotline {hotline}</PhoneBtn>
+          <HotlineBtn nums={[hotline, hotline2]} className="btn green block"><Ic id="phone" />Liên hệ</HotlineBtn>
         </div>
       </div>
     </>
