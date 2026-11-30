@@ -178,7 +178,7 @@ export async function Footer() {
             <p className="b-md" style={{ opacity: 0.85, margin: 0 }}>{s.intro}</p>
             <div className="f-row"><Ic id="pin" /><span>Trụ sở: {s.address}</span></div>
             <div className="f-row"><Ic id="phone" /><span>Hotline/Zalo: <Tel text={[s.hotline, s.hotline2].filter(Boolean).join(' – ')} /></span></div>
-            <div className="f-row"><Ic id="mail" /><span>{s.email} · {s.website}</span></div>
+            <div className="f-row"><Ic id="mail" /><span>{s.email}</span></div>
             <div className="social">
               {socialsOf(s).map((x) => {
                 const ic = SOCIAL_IC[x.label.toLowerCase()]
@@ -211,8 +211,6 @@ export async function Footer() {
           <div className="f-col">
             <h4>Về EVTECH</h4>
             <Link href="/gioi-thieu">Giới thiệu</Link>
-            <Link href="/huong-dan-dat-hang">Hướng dẫn đặt hàng</Link>
-            <Link href="/thanh-toan-giao-hang">Thanh toán & giao hàng</Link>
             {articleCount > 0 && <Link href="/bai-viet">Bài viết</Link>}
             <Link href="/lien-he">Liên hệ</Link>
           </div>
