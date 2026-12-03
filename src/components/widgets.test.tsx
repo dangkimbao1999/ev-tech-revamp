@@ -1,8 +1,8 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
-import { beforeEach, expect, test } from 'vitest'
+import { beforeEach, expect, test, vi } from 'vitest'
 import { nav } from '@/test/helpers'
 import { StoreProvider } from './store'
-import { BuyBox, FeaturedTabs, Gallery, ProductTabs, QSel, QuickSearch, SortSelect } from './widgets'
+import { BuyBox, FeaturedTabs, Gallery, ProductTabs, QSel, QuickSearch, Rail, SortSelect } from './widgets'
 
 const ui = (node: React.ReactNode) => render(<StoreProvider>{node}</StoreProvider>)
 const vehicles = [{ name: 'VinFast VF 5', slug: 'vinfast-vf-5' }]
@@ -88,4 +88,25 @@ test('BuyBox asks for a quote and links Zalo', () => {
   expect(decodeURIComponent(nav.push.mock.calls[0][0])).toBe('/lien-he?msg=Tôi cần báo giá: Má phanh.#cform')
   expect(screen.getByText('Zalo tư vấn').getAttribute('href')).toBe('https://zalo.me/0942922000')
   expect(screen.getByText('Gọi tư vấn')).toBeTruthy()
+})
+
+test('Rail hides the arrows when everything fits and pages when it does not', () => {
+  const { container, rerender } = render(<Rail head={<h2>T</h2>} what="danh mục"><div>a</div></Rail>)
+  expect(container.querySelector('.rail-nav')).toBeNull()
+  const track = container.querySelector<HTMLElement>('.rail')!
+  Object.defineProperties(track, { scrollWidth: { value: 300 }, clientWidth: { value: 100 } })
+  track.scrollBy = vi.fn()
+  fireEvent.scroll(track)
+  rerender(<Rail head={<h2>T</h2>} what="danh mục"><div>a</div></Rail>)
+  expect(screen.getByLabelText('Trước')).toHaveProperty('disabled', true)
+  fireEvent.click(screen.getByLabelText('Tiếp'))
+  expect(track.scrollBy).toHaveBeenCalledWith({ left: 100, behavior: 'smooth' })
+})
+
+test('Rail "Xem tất cả" unrolls every page and collapses back', () => {
+  const { container } = render(<Rail head={<h2>T</h2>} what="danh mục"><div>a</div><div>b</div></Rail>)
+  fireEvent.click(screen.getByText('Xem tất cả'))
+  expect(container.querySelector('.rail')!.className).toContain('all')
+  fireEvent.click(screen.getByText('Thu gọn'))
+  expect(container.querySelector('.rail')!.className).not.toContain('all')
 })
