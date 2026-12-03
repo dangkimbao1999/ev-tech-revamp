@@ -5,9 +5,6 @@ import { FeaturedTabs, QuickSearch, Rail } from '@/components/widgets'
 import { db, getNav, getSettings, mediaUrl, toCard } from '@/lib/data'
 
 
-/** Split into pages of n (4×4 grid per page). */
-const pages = <T,>(xs: T[], n: number) => Array.from({ length: Math.ceil(xs.length / n) }, (_, i) => xs.slice(i * n, i * n + n))
-
 export const metadata = { alternates: { canonical: '/' } }
 
 export default async function Home() {
@@ -70,22 +67,18 @@ export default async function Home() {
       <section className="sec2" id="systems" style={{ paddingTop: 48 }}>
         <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
           <Rail head={<SecHead ov="Danh mục phụ tùng" t="Phụ tùng theo" h="hệ thống" />} what="danh mục">
-            {pages(systems, 16).map((pg, i) => (
-              <div className="grid4" key={i}>
-                {pg.map((s) => {
-                  const img = mediaUrl(s.image)
-                  return (
-                    <Link key={s.id} className="scard reveal" href={`/he-thong/${s.slug}`} aria-label={`Phụ tùng ${s.name}`}>
-                      <div className="img">{img ? <img src={img} alt={s.name} loading="lazy" /> : <svg className="ph"><use href="#i-gear" /></svg>}</div>
-                      <div className="body">
-                        <div className="t"><div className="nm">{s.name}</div><div className="ds">{s.description}</div></div>
-                        <span className="circle"><Ic id="arrow" /></span>
-                      </div>
-                    </Link>
-                  )
-                })}
-              </div>
-            ))}
+            {systems.map((s) => {
+              const img = mediaUrl(s.image)
+              return (
+                <Link key={s.id} className="scard reveal" href={`/he-thong/${s.slug}`} aria-label={`Phụ tùng ${s.name}`}>
+                  <div className="img">{img ? <img src={img} alt={s.name} loading="lazy" /> : <svg className="ph"><use href="#i-gear" /></svg>}</div>
+                  <div className="body">
+                    <div className="t"><div className="nm">{s.name}</div><div className="ds">{s.description}</div></div>
+                    <span className="circle"><Ic id="arrow" /></span>
+                  </div>
+                </Link>
+              )
+            })}
           </Rail>
         </div>
       </section>

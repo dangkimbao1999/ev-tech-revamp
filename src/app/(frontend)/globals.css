@@ -837,14 +837,13 @@ header.site.scrolled .hdr-top{padding-block:8px}
   #featured .tabs{gap:20px}#featured .tab{font-size:12px;padding-bottom:8px}
   .home>#cars{padding-block:20px!important}
   .home>#cars>.wrap,.home>#systems>.wrap{gap:12px!important}
-  .home #cars .grid5{display:flex;gap:10px;overflow-x:auto;margin-inline:-16px;padding:2px 16px 6px;scroll-snap-type:x mandatory;scroll-padding-inline:16px;scrollbar-width:none}
-  .home #cars .vcard{flex:0 0 128px;width:128px;gap:6px;padding:8px;border-radius:12px;scroll-snap-align:start}
+  .home #cars .grid5{display:grid;grid-template-columns:none;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:128px;gap:10px;overflow-x:auto;margin-inline:-16px;padding:2px 16px 6px;scroll-snap-type:x mandatory;scroll-padding-inline:16px;scrollbar-width:none}
+  .home #cars .vcard{width:128px;gap:6px;padding:8px;border-radius:12px;scroll-snap-align:start}
   .home #cars .vcard .img{height:64px}
   .home #cars .vcard.reveal{transform:none;transition-delay:0ms!important}
   .home #cars .vcard .nm{font-size:12px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .home #cars .vcard .meta,.home #cars .circle{display:none}
   .home>#systems{padding-block:4px 24px!important}
-  .home #systems .grid4{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
   .home #systems .scard{gap:6px;padding:6px 4px 8px;border-radius:12px}
   .home #systems .scard .img{height:58px}
   .home #systems .scard .img img{padding:4px}
@@ -969,20 +968,21 @@ header.site.scrolled .hdr-top{padding-block:8px}
 .social button:hover{background:#fff;color:var(--navy);transform:translateY(-3px)}
 .social button.done,.social button.done:hover{background:var(--green);color:#fff}
 
-/* Rail: trang 4×4 cuộn ngang — vuốt trên mobile, nút ‹ › trên desktop */
-.rail{display:flex;gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:8px;margin-block:-8px}
+/* Rail: dải lưới cuộn ngang (4 dòng desktop, 3 dòng mobile) — vuốt trên mobile, nút ‹ › trên desktop; .all bung hết */
+.rail{display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);grid-auto-columns:calc((100% - 96px)/4);gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:8px;margin-block:-8px}
 .rail::-webkit-scrollbar{display:none}
-.rail>*{flex:0 0 100%;scroll-snap-align:start}
-.rail.all{flex-direction:column;overflow:visible}
-.rail.all>*{flex-basis:auto!important}
+.rail>*{scroll-snap-align:start}
+.js .rail>.reveal.pre{transform:none}
+.rail.all{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
 button.link-arrow{background:none;border:0;padding:0;font:inherit;cursor:pointer}
 .link-arrow[aria-expanded="true"] svg{transform:rotate(-90deg)}
 .rail-nav{display:flex;gap:8px;margin-left:auto}
 .rail-nav .circle{width:40px;height:40px;cursor:pointer;border:0}
 .rail-nav .circle:hover:not(:disabled){background:var(--indigo);color:#fff}
 .rail-nav .circle:disabled{opacity:.4;cursor:default}
+@media (max-width:1080px){.rail{gap:16px;grid-auto-columns:calc((100% - 48px)/4)}}
 @media (max-width:760px){
-  .rail{gap:8px}
-  .rail>*{flex-basis:92%}
+  .rail{grid-template-rows:repeat(3,auto);grid-auto-columns:calc((100% - 24px)/4.4);gap:8px;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
+  .rail.all{margin-inline:0;padding-inline:0}
   .rail-nav{display:none}
 }
