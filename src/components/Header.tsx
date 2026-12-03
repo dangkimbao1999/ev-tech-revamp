@@ -153,7 +153,7 @@ export function Header({ vehicles, systems, hotline, hotline2, company, tagline,
           {nav.map((n) => (
             <Link key={n.label} className={`dl ${n.on || ''}`} href={n.href} onClick={() => setDrawer(false)}>{n.label}</Link>
           ))}
-          <HotlineBtn nums={[hotline, hotline2]} className="btn green block"><Ic id="phone" />Liên hệ</HotlineBtn>
+          <HotlineBtn nums={[hotline, hotline2]} className="btn green block"><Ic id="phone" />Hotline</HotlineBtn>
         </div>
       </div>
     </>
