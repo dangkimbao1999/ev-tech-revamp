@@ -87,7 +87,8 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="sec2" id="featured" style={{ background: 'var(--sky)' }}>
+      {/* Tạm ẩn "Sản phẩm nổi bật" — bỏ `hidden` để hiện lại */}
+      <section className="sec2" id="featured" hidden style={{ background: 'var(--sky)' }}>
         <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
           <div className="head-row">
             <SecHead ov="Sản phẩm nổi bật" t="Được lựa chọn" h="nhiều nhất" />
