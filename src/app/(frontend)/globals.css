@@ -982,7 +982,7 @@ button.link-arrow{background:none;border:0;padding:0;font:inherit;cursor:pointer
 .rail-nav .circle:disabled{opacity:.4;cursor:default}
 @media (max-width:1080px){.rail{gap:16px;grid-auto-columns:calc((100% - 48px)/4)}}
 @media (max-width:760px){
-  .rail{grid-auto-columns:calc((100% - 24px)/4);gap:8px;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
-  .rail.all{margin-inline:0;padding-inline:0}
+  .rail{grid-auto-columns:calc((100% - 16px)/3);gap:8px;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
+  .rail.all{grid-template-columns:repeat(3,minmax(0,1fr));margin-inline:0;padding-inline:0}
   .rail-nav{display:none}
 }
