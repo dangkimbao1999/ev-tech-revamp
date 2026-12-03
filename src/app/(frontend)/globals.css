@@ -968,8 +968,8 @@ header.site.scrolled .hdr-top{padding-block:8px}
 .social button:hover{background:#fff;color:var(--navy);transform:translateY(-3px)}
 .social button.done,.social button.done:hover{background:var(--green);color:#fff}
 
-/* Rail: dải lưới cuộn ngang (4 dòng desktop, 3 dòng mobile) — vuốt trên mobile, nút ‹ › trên desktop; .all bung hết */
-.rail{display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);grid-auto-columns:calc((100% - 96px)/4);gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:8px;margin-block:-8px}
+/* Rail: dải lưới cuộn ngang (3 dòng × 4 cột) — vuốt trên mobile, nút ‹ › trên desktop; .all bung hết */
+.rail{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,auto);grid-auto-columns:calc((100% - 96px)/4);gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:8px;margin-block:-8px}
 .rail::-webkit-scrollbar{display:none}
 .rail>*{scroll-snap-align:start}
 .js .rail>.reveal.pre{transform:none}
@@ -982,7 +982,7 @@ button.link-arrow{background:none;border:0;padding:0;font:inherit;cursor:pointer
 .rail-nav .circle:disabled{opacity:.4;cursor:default}
 @media (max-width:1080px){.rail{gap:16px;grid-auto-columns:calc((100% - 48px)/4)}}
 @media (max-width:760px){
-  .rail{grid-template-rows:repeat(3,auto);grid-auto-columns:calc((100% - 24px)/4.4);gap:8px;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
+  .rail{grid-auto-columns:calc((100% - 24px)/4);gap:8px;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
   .rail.all{margin-inline:0;padding-inline:0}
   .rail-nav{display:none}
 }
