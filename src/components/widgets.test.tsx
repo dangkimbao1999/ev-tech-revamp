@@ -91,22 +91,14 @@ test('BuyBox asks for a quote and links Zalo', () => {
 })
 
 test('Rail hides the arrows when everything fits and pages when it does not', () => {
-  const { container, rerender } = render(<Rail head={<h2>T</h2>} what="danh mục"><div>a</div></Rail>)
+  const { container, rerender } = render(<Rail head={<h2>T</h2>}><div>a</div></Rail>)
   expect(container.querySelector('.rail-nav')).toBeNull()
   const track = container.querySelector<HTMLElement>('.rail')!
   Object.defineProperties(track, { scrollWidth: { value: 300 }, clientWidth: { value: 100 } })
   track.scrollBy = vi.fn()
   fireEvent.scroll(track)
-  rerender(<Rail head={<h2>T</h2>} what="danh mục"><div>a</div></Rail>)
+  rerender(<Rail head={<h2>T</h2>}><div>a</div></Rail>)
   expect(screen.getByLabelText('Trước')).toHaveProperty('disabled', true)
   fireEvent.click(screen.getByLabelText('Tiếp'))
   expect(track.scrollBy).toHaveBeenCalledWith({ left: 100, behavior: 'smooth' })
-})
-
-test('Rail "Xem tất cả" unrolls every page and collapses back', () => {
-  const { container } = render(<Rail head={<h2>T</h2>} what="danh mục"><div>a</div><div>b</div></Rail>)
-  fireEvent.click(screen.getByText('Xem tất cả'))
-  expect(container.querySelector('.rail')!.className).toContain('all')
-  fireEvent.click(screen.getByText('Thu gọn'))
-  expect(container.querySelector('.rail')!.className).not.toContain('all')
 })

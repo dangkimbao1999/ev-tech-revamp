@@ -74,7 +74,7 @@ export default async function Home() {
 
       <section className="sec2" id="systems" style={{ paddingTop: 48 }}>
         <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
-          <Rail head={<SecHead ov="Danh mục phụ tùng" t="Phụ tùng theo" h="hệ thống" />} what="danh mục">
+          <Rail head={<SecHead ov="Danh mục phụ tùng" t="Phụ tùng theo" h="hệ thống" />}>
             {systems.map((s, i) => {
               const img = mediaUrl(s.image)
               return (
