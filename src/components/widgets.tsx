@@ -311,3 +311,37 @@ export function Catbar({ kind, items, sort, options }: { kind: string; items: Ca
     </div>
   )
 }
+
+/** Horizontal pager: swipe on touch, ‹ › buttons beside the heading on desktop; "Xem tất cả" unrolls every page. */
+export function Rail({ head, what, children }: { head: React.ReactNode; what: string; children: React.ReactNode }) {
+  const track = useRef<HTMLDivElement>(null)
+  const [all, setAll] = useState(false)
+  const [edge, setEdge] = useState({ start: true, end: true })
+  const sync = useCallback(() => {
+    const t = track.current
+    if (t) setEdge({ start: t.scrollLeft <= 1, end: t.scrollLeft + t.clientWidth >= t.scrollWidth - 1 })
+  }, [])
+  useEffect(() => {
+    sync()
+    window.addEventListener('resize', sync)
+    return () => window.removeEventListener('resize', sync)
+  }, [sync])
+  const go = (dir: number) => track.current?.scrollBy({ left: dir * track.current.clientWidth, behavior: 'smooth' })
+  return (
+    <>
+      <div className="head-row">
+        {head}
+        {!all && !(edge.start && edge.end) && (
+          <div className="rail-nav">
+            <button type="button" className="circle" aria-label="Trước" disabled={edge.start} onClick={() => go(-1)}><Ic id="left" /></button>
+            <button type="button" className="circle" aria-label="Tiếp" disabled={edge.end} onClick={() => go(1)}><Ic id="right" /></button>
+          </div>
+        )}
+        <button type="button" className="link-arrow" aria-expanded={all} onClick={() => setAll(!all)}>
+          <span>{all ? 'Thu gọn' : <>Xem tất cả<em className="lg-only"> {what}</em></>}</span><Ic id="arrow" />
+        </button>
+      </div>
+      <div className={`rail ${all ? 'all' : ''}`} ref={track} onScroll={sync}>{children}</div>
+    </>
+  )
+}

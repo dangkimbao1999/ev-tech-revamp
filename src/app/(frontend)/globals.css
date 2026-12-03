@@ -968,3 +968,21 @@ header.site.scrolled .hdr-top{padding-block:8px}
 .social button svg{width:20px;height:20px}
 .social button:hover{background:#fff;color:var(--navy);transform:translateY(-3px)}
 .social button.done,.social button.done:hover{background:var(--green);color:#fff}
+
+/* Rail: trang 4×4 cuộn ngang — vuốt trên mobile, nút ‹ › trên desktop */
+.rail{display:flex;gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:8px;margin-block:-8px}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{flex:0 0 100%;scroll-snap-align:start}
+.rail.all{flex-direction:column;overflow:visible}
+.rail.all>*{flex-basis:auto!important}
+button.link-arrow{background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.link-arrow[aria-expanded="true"] svg{transform:rotate(-90deg)}
+.rail-nav{display:flex;gap:8px;margin-left:auto}
+.rail-nav .circle{width:40px;height:40px;cursor:pointer;border:0}
+.rail-nav .circle:hover:not(:disabled){background:var(--indigo);color:#fff}
+.rail-nav .circle:disabled{opacity:.4;cursor:default}
+@media (max-width:760px){
+  .rail{gap:8px}
+  .rail>*{flex-basis:92%}
+  .rail-nav{display:none}
+}
