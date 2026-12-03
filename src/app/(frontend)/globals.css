@@ -980,9 +980,11 @@ button.link-arrow{background:none;border:0;padding:0;font:inherit;cursor:pointer
 .rail-nav .circle{width:40px;height:40px;cursor:pointer;border:0}
 .rail-nav .circle:hover:not(:disabled){background:var(--indigo);color:#fff}
 .rail-nav .circle:disabled{opacity:.4;cursor:default}
+@media (min-width:761px){.rail:not(.all)>*{grid-row:var(--r);grid-column:var(--c)}}
 @media (max-width:1080px){.rail{gap:16px;grid-auto-columns:calc((100% - 48px)/4)}}
 @media (max-width:760px){
   .rail{grid-auto-columns:calc((100% - 16px)/3);gap:8px;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
   .rail.all{grid-template-columns:repeat(3,minmax(0,1fr));margin-inline:0;padding-inline:0}
   .rail-nav{display:none}
+  .rail:not(.all)>*{grid-row:var(--mr);grid-column:var(--mc)}
 }

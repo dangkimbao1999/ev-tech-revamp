@@ -5,6 +5,14 @@ import { FeaturedTabs, QuickSearch, Rail } from '@/components/widgets'
 import { db, getNav, getSettings, mediaUrl, toCard } from '@/lib/data'
 
 
+/** Rail order: each 3-row screen reads left→right, top→bottom (n columns), the next screen continues sideways. */
+const cell = (i: number, n: number) => [Math.floor((i % (3 * n)) / n) + 1, Math.floor(i / (3 * n)) * n + (i % n) + 1]
+const railCell = (i: number) => {
+  const [r, c] = cell(i, 4) // desktop 3×4
+  const [mr, mc] = cell(i, 3) // mobile 3×3
+  return { '--r': r, '--c': c, '--mr': mr, '--mc': mc } as React.CSSProperties
+}
+
 export const metadata = { alternates: { canonical: '/' } }
 
 export default async function Home() {
@@ -67,10 +75,10 @@ export default async function Home() {
       <section className="sec2" id="systems" style={{ paddingTop: 48 }}>
         <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
           <Rail head={<SecHead ov="Danh mục phụ tùng" t="Phụ tùng theo" h="hệ thống" />} what="danh mục">
-            {systems.map((s) => {
+            {systems.map((s, i) => {
               const img = mediaUrl(s.image)
               return (
-                <Link key={s.id} className="scard reveal" href={`/he-thong/${s.slug}`} aria-label={`Phụ tùng ${s.name}`}>
+                <Link key={s.id} className="scard reveal" style={railCell(i)} href={`/he-thong/${s.slug}`} aria-label={`Phụ tùng ${s.name}`}>
                   <div className="img">{img ? <img src={img} alt={s.name} loading="lazy" /> : <svg className="ph"><use href="#i-gear" /></svg>}</div>
                   <div className="body">
                     <div className="t"><div className="nm">{s.name}</div><div className="ds">{s.description}</div></div>
