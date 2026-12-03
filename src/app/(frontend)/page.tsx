@@ -5,8 +5,13 @@ import { FeaturedTabs, QuickSearch, Rail } from '@/components/widgets'
 import { db, getNav, getSettings, mediaUrl, toCard } from '@/lib/data'
 
 
-/** Desktop rail order: 3×4 screens read left→right, top→bottom; the next 12 continue on the next screen. */
-const railCell = (i: number) => ({ '--r': Math.floor((i % 12) / 4) + 1, '--c': Math.floor(i / 12) * 4 + (i % 4) + 1 }) as React.CSSProperties
+/** Rail order: each 3-row screen reads left→right, top→bottom (n columns), the next screen continues sideways. */
+const cell = (i: number, n: number) => [Math.floor((i % (3 * n)) / n) + 1, Math.floor(i / (3 * n)) * n + (i % n) + 1]
+const railCell = (i: number) => {
+  const [r, c] = cell(i, 4) // desktop 3×4
+  const [mr, mc] = cell(i, 3) // mobile 3×3
+  return { '--r': r, '--c': c, '--mr': mr, '--mc': mc } as React.CSSProperties
+}
 
 export const metadata = { alternates: { canonical: '/' } }
 
