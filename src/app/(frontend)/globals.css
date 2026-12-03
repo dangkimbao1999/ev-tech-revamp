@@ -791,8 +791,8 @@ header.site.scrolled .hdr-top{padding-block:8px}
 .fab-b b{font-size:13px;font-weight:700;letter-spacing:-.01em}
 .fab-b.mess{background:var(--g-hero)}
 .fab-b.zalo{background:var(--blue)}
-.fab-b.call{background:var(--g-green)}
-.fab-b.call::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--green);animation:ping 2.4s ease-out infinite;pointer-events:none}
+.fab-b.call{background:#e53935}
+.fab-b.call::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #e53935;animation:ping 2.4s ease-out infinite;pointer-events:none}
 @keyframes ping{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(1.5);opacity:0}}
 .fab-b:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 14px 28px rgba(8,15,38,.3)}
 .fab-b:active{transform:scale(.94)}
