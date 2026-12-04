@@ -23,11 +23,19 @@ export function Header({ vehicles, systems, hotline, hotline2, company, tagline,
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
 
   const [acc, setAcc] = useState<string | null>(null)
-  // Desktop nav dropdown: opened by click, closed by navigation, an outside click or Escape
+  // Desktop nav dropdown: hover/focus still open it (CSS); a click toggles what's on screen.
+  // dd = pinned open by a click; shut = closed by a click, overriding hover until the pointer/focus leaves.
   const [dd, setDd] = useState<string | null>(null)
+  const [shut, setShut] = useState<string | null>(null)
+  const toggleDd = (label: string, item: HTMLElement) => {
+    const shown = dd === label || (shut !== label && (item.matches(':hover') || !!item.querySelector(':focus-visible')))
+    setDd(shown ? null : label)
+    setShut(shown ? label : null)
+  }
   useEffect(() => {
     setDrawer(false)
     setDd(null)
+    setShut(null)
   }, [path])
   useEffect(() => {
     if (!dd) return
@@ -147,8 +155,13 @@ export function Header({ vehicles, systems, hotline, hotline2, company, tagline,
             <nav className="menu" aria-label="Menu chính">
               {nav.map((n) =>
                 n.dd ? (
-                  <div className={`nav-item ${dd === n.label ? 'open' : ''}`} key={n.label}>
-                    <button type="button" className={`nav-link ${n.on || ''}`} aria-haspopup="true" aria-expanded={dd === n.label} onClick={() => setDd(dd === n.label ? null : n.label)}>
+                  <div
+                    className={`nav-item ${dd === n.label ? 'open' : ''} ${shut === n.label ? 'shut' : ''}`}
+                    key={n.label}
+                    onMouseLeave={() => shut === n.label && setShut(null)}
+                    onBlur={(e) => shut === n.label && !e.currentTarget.contains(e.relatedTarget) && setShut(null)}
+                  >
+                    <button type="button" className={`nav-link ${n.on || ''}`} aria-haspopup="true" aria-expanded={dd === n.label} onClick={(e) => toggleDd(n.label, e.currentTarget.parentElement!)}>
                       {n.label}
                       <Ic id="down" />
                     </button>

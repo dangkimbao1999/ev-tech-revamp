@@ -106,12 +106,14 @@ nav.menu{display:flex;gap:28px;align-items:center}
 .nav-link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--indigo);border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
 .nav-item:hover .nav-link,.nav-link.active{color:var(--indigo)}
 .nav-item:hover .nav-link::after,.nav-link.active::after{transform:scaleX(1)}
+.nav-item:hover .nav-link svg,.nav-item:has(:focus-visible) .nav-link svg,.nav-item.open .nav-link svg{transform:rotate(180deg)}
 .nav-item.open .nav-link{color:var(--indigo)}.nav-item.open .nav-link::after{transform:scaleX(1)}
-.nav-item.open .nav-link svg{transform:rotate(180deg)}
 .dropdown{position:absolute;top:calc(100% + 10px);left:-16px;min-width:260px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-hover);padding:8px;
   opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .25s var(--ease),visibility .2s}
 .dropdown::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
-.nav-item.open .dropdown{opacity:1;visibility:visible;transform:none}
+.nav-item:hover .dropdown,.nav-item:has(:focus-visible) .dropdown,.nav-item.open .dropdown{opacity:1;visibility:visible;transform:none}
+/* a click closed it: wins over hover/focus until the pointer leaves */
+.nav-item.shut .dropdown{opacity:0;visibility:hidden;transform:translateY(8px)}.nav-item.shut .nav-link svg{transform:none}
 .dropdown a{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;font-weight:600;color:var(--navy);transition:background-color .2s,color .2s,padding .2s}
 .dropdown a svg{width:16px;height:16px;opacity:0;transform:translateX(-6px);transition:all .25s var(--ease)}
 .dropdown a:hover{background:var(--brand-subtle);color:var(--indigo);padding-left:16px}
