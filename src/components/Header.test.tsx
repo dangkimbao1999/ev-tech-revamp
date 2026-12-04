@@ -70,10 +70,31 @@ test('burger toggles the mobile drawer', () => {
   expect(document.querySelector('.drawer.open')).toBeTruthy()
 })
 
-test('drawer sub-menus are an accordion: opening one closes the other', () => {
+test('desktop: clicking a category toggles its dropdown instead of navigating', () => {
   ui()
-  const cars = screen.getByLabelText('Mở danh mục phụ tùng theo dòng xe')
-  const sys = screen.getByLabelText('Mở danh mục phụ tùng theo hệ thống')
+  const nav = document.querySelector('nav.menu')!
+  const [cars, sys] = [...nav.querySelectorAll('button.nav-link')] as HTMLElement[]
+  expect(cars.textContent).toBe('Phụ tùng theo dòng xe')
+  fireEvent.click(cars)
+  expect(cars.closest('.nav-item')!.className).toContain('open')
+  fireEvent.click(sys) // switching straight to the other dropdown keeps it open
+  expect(cars.closest('.nav-item')!.className).not.toContain('open')
+  expect(sys.closest('.nav-item')!.className).toContain('open')
+  fireEvent.click(sys)
+  expect(sys.closest('.nav-item')!.className).not.toContain('open')
+  fireEvent.click(cars)
+  fireEvent.click(document.body) // outside click closes
+  expect(cars.closest('.nav-item')!.className).not.toContain('open')
+  fireEvent.click(cars)
+  fireEvent.keyDown(document, { key: 'Escape' })
+  expect(cars.closest('.nav-item')!.className).not.toContain('open')
+})
+
+test('drawer: tapping a category row (label or chevron) toggles it, one open at a time', () => {
+  ui()
+  const [cars, sys] = [...document.querySelectorAll('.drawer button.dl-row')] as HTMLElement[]
+  expect(cars.textContent).toBe('Phụ tùng theo dòng xe')
+  expect(cars.closest('a')).toBeNull()
   fireEvent.click(cars)
   expect(cars.getAttribute('aria-expanded')).toBe('true')
   fireEvent.click(sys)
