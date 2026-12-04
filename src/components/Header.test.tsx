@@ -69,3 +69,16 @@ test('burger toggles the mobile drawer', () => {
   expect(burger.getAttribute('aria-expanded')).toBe('true')
   expect(document.querySelector('.drawer.open')).toBeTruthy()
 })
+
+test('drawer sub-menus are an accordion: opening one closes the other', () => {
+  ui()
+  const cars = screen.getByLabelText('Mở danh mục phụ tùng theo dòng xe')
+  const sys = screen.getByLabelText('Mở danh mục phụ tùng theo hệ thống')
+  fireEvent.click(cars)
+  expect(cars.getAttribute('aria-expanded')).toBe('true')
+  fireEvent.click(sys)
+  expect(cars.getAttribute('aria-expanded')).toBe('false')
+  expect(sys.getAttribute('aria-expanded')).toBe('true')
+  fireEvent.click(sys)
+  expect(sys.getAttribute('aria-expanded')).toBe('false')
+})

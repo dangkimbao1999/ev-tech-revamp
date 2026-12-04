@@ -128,6 +128,19 @@ nav.menu{display:flex;gap:28px;align-items:center}
 .drawer.open{pointer-events:auto}.drawer.open .scrim{opacity:1}.drawer.open .panel{transform:none}
 .drawer .panel a.dl{padding:14px 12px;border-radius:12px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--navy)}
 .drawer .panel a.dl.active{background:var(--brand-subtle);color:var(--indigo)}
+.dl-row{display:flex;align-items:center;gap:4px}
+.dl-row a.dl{flex:1;min-width:0}
+.dl-tg{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;color:var(--navy);background:var(--subtle);transition:background .2s,color .2s}
+.dl-tg svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.dl-tg[aria-expanded="true"]{background:var(--brand-subtle);color:var(--indigo)}
+.dl-tg[aria-expanded="true"] svg{transform:rotate(180deg)}
+.dl-sub{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s var(--ease),visibility 0s .3s}
+.dl-sub.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .3s var(--ease)}
+.dl-sub-in{min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:2px;margin:2px 0 6px 14px;padding-left:8px;border-left:2px solid var(--line)}
+.dl-sub-in a{padding:11px 12px;border-radius:10px;font-weight:500;font-size:14px;line-height:20px;color:var(--navy)}
+.dl-sub-in a:active{background:var(--brand-subtle)}
+.dl-sub-in a.on{background:var(--brand-subtle);color:var(--indigo);font-weight:700}
+@media (max-width:760px){.drawer .panel a.dl-contact{display:none}}
 
 /* ---------- Generic section ---------- */
 section{position:relative}

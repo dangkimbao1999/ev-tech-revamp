@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { fmt } from '@/lib/fmt'
 import { HotlineBtn, Ic } from './store'
 
@@ -22,7 +22,9 @@ export function Header({ vehicles, systems, hotline, hotline2, company, tagline,
   const [idx, setIdx] = useState(-1)
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
 
+  const [acc, setAcc] = useState<string | null>(null)
   useEffect(() => setDrawer(false), [path])
+  useEffect(() => { if (!drawer) setAcc(null) }, [drawer])
 
   // Short placeholder on phones, where the search box is narrow
   const [narrow, setNarrow] = useState(false)
@@ -150,10 +152,27 @@ export function Header({ vehicles, systems, hotline, hotline2, company, tagline,
       <div className={`drawer ${drawer ? 'open' : ''}`} aria-hidden={!drawer}>
         <div className="scrim" onClick={() => setDrawer(false)} />
         <div className="panel">
-          {nav.map((n) => (
-            <Link key={n.label} className={`dl ${n.on || ''}`} href={n.href} onClick={() => setDrawer(false)}>{n.label}</Link>
-          ))}
-          <HotlineBtn nums={[hotline, hotline2]} className="btn green block"><Ic id="phone" />Hotline</HotlineBtn>
+          {nav.map((n) => {
+            const link = <Link className={`dl ${n.on || ''} ${n.href === '/lien-he' ? 'dl-contact' : ''}`} href={n.href} onClick={() => setDrawer(false)}>{n.label}</Link>
+            if (!n.dd) return <Fragment key={n.label}>{link}</Fragment>
+            const open = acc === n.label
+            return (
+              <div className="dl-group" key={n.label}>
+                <div className="dl-row">
+                  {link}
+                  <button type="button" className="dl-tg" aria-expanded={open} aria-label={`Mở danh mục ${n.label.toLowerCase()}`} onClick={() => setAcc(open ? null : n.label)}><Ic id="down" /></button>
+                </div>
+                <div className={`dl-sub ${open ? 'open' : ''}`}>
+                  <div className="dl-sub-in">
+                    {n.dd.map((d) => (
+                      <Link key={d.href} href={d.href} className={path === d.href ? 'on' : ''} onClick={() => setDrawer(false)}>{d.name}</Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )
+          })}
+          <HotlineBtn nums={[hotline, hotline2]} className="btn green block"><Ic id="phone" />Liên hệ</HotlineBtn>
         </div>
       </div>
     </>
