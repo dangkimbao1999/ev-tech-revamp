@@ -131,7 +131,7 @@ nav.menu{display:flex;gap:28px;align-items:center}
 .drawer.open{pointer-events:auto}.drawer.open .scrim{opacity:1}.drawer.open .panel{transform:none}
 .drawer .panel .dl{padding:14px 12px;border-radius:12px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--navy)}
 .drawer .panel .dl.active{background:var(--brand-subtle);color:var(--indigo)}
-.dl-row{display:flex;align-items:center;gap:4px;width:100%;text-align:left}
+.dl-row{display:flex;align-items:center;gap:4px;width:100%;padding:0;text-align:left}
 .dl-row .dl{flex:1;min-width:0}
 .dl-tg{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;color:var(--navy);background:var(--subtle);transition:background .2s,color .2s}
 .dl-tg svg{width:18px;height:18px;transition:transform .3s var(--ease)}
