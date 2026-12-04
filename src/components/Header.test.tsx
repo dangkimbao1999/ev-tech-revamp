@@ -70,10 +70,34 @@ test('burger toggles the mobile drawer', () => {
   expect(document.querySelector('.drawer.open')).toBeTruthy()
 })
 
-test('drawer sub-menus are an accordion: opening one closes the other', () => {
+test('desktop: hover still opens the dropdown (CSS); a click toggles it instead of navigating', () => {
   ui()
-  const cars = screen.getByLabelText('Mở danh mục phụ tùng theo dòng xe')
-  const sys = screen.getByLabelText('Mở danh mục phụ tùng theo hệ thống')
+  const cars = document.querySelector('nav.menu button.nav-link') as HTMLElement
+  const item = cars.closest('.nav-item')! as HTMLElement
+  expect(cars.textContent).toBe('Phụ tùng theo dòng xe')
+  expect(cars.closest('a')).toBeNull()
+  // jsdom, like a real mouse, counts the clicked element as :hover, so the dropdown is already showing
+  fireEvent.click(cars)
+  expect(item.className).toContain('shut') // closed, overriding hover
+  fireEvent.click(cars)
+  expect(item.className).not.toContain('shut')
+  expect(item.className).toContain('open') // reopened, and pinned
+  fireEvent.click(document.body) // outside click unpins
+  expect(item.className).not.toContain('open')
+  fireEvent.click(cars) // hovered -> shut
+  fireEvent.mouseLeave(item) // leaving clears the override so hover works next time
+  expect(item.className).not.toMatch(/shut|open/)
+  fireEvent.click(cars)
+  fireEvent.click(cars) // pinned open
+  fireEvent.keyDown(document, { key: 'Escape' })
+  expect(item.className).not.toContain('open')
+})
+
+test('drawer: tapping a category row (label or chevron) toggles it, one open at a time', () => {
+  ui()
+  const [cars, sys] = [...document.querySelectorAll('.drawer button.dl-row')] as HTMLElement[]
+  expect(cars.textContent).toBe('Phụ tùng theo dòng xe')
+  expect(cars.closest('a')).toBeNull()
   fireEvent.click(cars)
   expect(cars.getAttribute('aria-expanded')).toBe('true')
   fireEvent.click(sys)

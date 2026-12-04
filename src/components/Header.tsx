@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { fmt } from '@/lib/fmt'
 import { HotlineBtn, Ic } from './store'
 
@@ -23,7 +23,30 @@ export function Header({ vehicles, systems, hotline, hotline2, company, tagline,
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
 
   const [acc, setAcc] = useState<string | null>(null)
-  useEffect(() => setDrawer(false), [path])
+  // Desktop nav dropdown: hover/focus still open it (CSS); a click toggles what's on screen.
+  // dd = pinned open by a click; shut = closed by a click, overriding hover until the pointer/focus leaves.
+  const [dd, setDd] = useState<string | null>(null)
+  const [shut, setShut] = useState<string | null>(null)
+  const toggleDd = (label: string, item: HTMLElement) => {
+    const shown = dd === label || (shut !== label && (item.matches(':hover') || !!item.querySelector(':focus-visible')))
+    setDd(shown ? null : label)
+    setShut(shown ? label : null)
+  }
+  useEffect(() => {
+    setDrawer(false)
+    setDd(null)
+    setShut(null)
+  }, [path])
+  useEffect(() => {
+    if (!dd) return
+    const close = (e: Event) => (e instanceof KeyboardEvent ? e.key === 'Escape' : !(e.target as Element).closest?.('nav.menu')) && setDd(null)
+    document.addEventListener('click', close)
+    document.addEventListener('keydown', close)
+    return () => {
+      document.removeEventListener('click', close)
+      document.removeEventListener('keydown', close)
+    }
+  }, [dd])
   useEffect(() => { if (!drawer) setAcc(null) }, [drawer])
 
   // Short placeholder on phones, where the search box is narrow
@@ -130,21 +153,30 @@ export function Header({ vehicles, systems, hotline, hotline2, company, tagline,
         <div className="hdr-nav">
           <div className="wrap">
             <nav className="menu" aria-label="Menu chính">
-              {nav.map((n) => (
-                <div className="nav-item" key={n.label}>
-                  <Link className={`nav-link ${n.on || ''}`} href={n.href} aria-haspopup={n.dd ? 'true' : undefined}>
-                    {n.label}
-                    {n.dd && <Ic id="down" />}
-                  </Link>
-                  {n.dd && (
+              {nav.map((n) =>
+                n.dd ? (
+                  <div
+                    className={`nav-item ${dd === n.label ? 'open' : ''} ${shut === n.label ? 'shut' : ''}`}
+                    key={n.label}
+                    onMouseLeave={() => shut === n.label && setShut(null)}
+                    onBlur={(e) => shut === n.label && !e.currentTarget.contains(e.relatedTarget) && setShut(null)}
+                  >
+                    <button type="button" className={`nav-link ${n.on || ''}`} aria-haspopup="true" aria-expanded={dd === n.label} onClick={(e) => toggleDd(n.label, e.currentTarget.parentElement!)}>
+                      {n.label}
+                      <Ic id="down" />
+                    </button>
                     <div className="dropdown">
                       {n.dd.map((d) => (
-                        <Link key={d.href} href={d.href}>{d.name}<Ic id="arrow" /></Link>
+                        <Link key={d.href} href={d.href} onClick={() => setDd(null)}>{d.name}<Ic id="arrow" /></Link>
                       ))}
                     </div>
-                  )}
-                </div>
-              ))}
+                  </div>
+                ) : (
+                  <div className="nav-item" key={n.label}>
+                    <Link className={`nav-link ${n.on || ''}`} href={n.href}>{n.label}</Link>
+                  </div>
+                ),
+              )}
             </nav>
           </div>
         </div>
@@ -153,15 +185,14 @@ export function Header({ vehicles, systems, hotline, hotline2, company, tagline,
         <div className="scrim" onClick={() => setDrawer(false)} />
         <div className="panel">
           {nav.map((n) => {
-            const link = <Link className={`dl ${n.on || ''} ${n.href === '/lien-he' ? 'dl-contact' : ''}`} href={n.href} onClick={() => setDrawer(false)}>{n.label}</Link>
-            if (!n.dd) return <Fragment key={n.label}>{link}</Fragment>
+            if (!n.dd) return <Link key={n.label} className={`dl ${n.on || ''} ${n.href === '/lien-he' ? 'dl-contact' : ''}`} href={n.href} onClick={() => setDrawer(false)}>{n.label}</Link>
             const open = acc === n.label
             return (
               <div className="dl-group" key={n.label}>
-                <div className="dl-row">
-                  {link}
-                  <button type="button" className="dl-tg" aria-expanded={open} aria-label={`Mở danh mục ${n.label.toLowerCase()}`} onClick={() => setAcc(open ? null : n.label)}><Ic id="down" /></button>
-                </div>
+                <button type="button" className="dl-row" aria-expanded={open} onClick={() => setAcc(open ? null : n.label)}>
+                  <span className={`dl ${n.on || ''}`}>{n.label}</span>
+                  <span className="dl-tg"><Ic id="down" /></span>
+                </button>
                 <div className={`dl-sub ${open ? 'open' : ''}`}>
                   <div className="dl-sub-in">
                     {n.dd.map((d) => (
