@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Crumb, EmptyList, Listing, SecHead } from '@/components/shared'
 import { Ic } from '@/components/store'
-import { andWhere, db, getNav, type ListSP, mediaUrl } from '@/lib/data'
+import { andWhere, getCounts, getNav, type ListSP, mediaUrl } from '@/lib/data'
 import { seo } from '@/lib/seo'
 
 type Props = { params: Promise<{ slug: string }>; searchParams: ListSP }
@@ -15,11 +15,9 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function BySystem({ params, searchParams }: Props) {
-  const [{ slug }, sp, { systems }] = await Promise.all([params, searchParams, getNav()])
+  const [{ slug }, sp, { systems }, { bySystem }] = await Promise.all([params, searchParams, getNav(), getCounts()])
   const sy = systems.find((x) => x.slug === slug)
   if (!sy) notFound()
-  const p = await db()
-  const counts = await Promise.all(systems.map((s) => p.count({ collection: 'products', where: { system: { equals: s.id } } })))
   const img = mediaUrl(sy.image)
   const d = (sy.description || '').replace(/…$/, '')
   return (
@@ -28,7 +26,7 @@ export default async function BySystem({ params, searchParams }: Props) {
       sp={sp}
       basePath={`/he-thong/${slug}`}
       label={sy.name}
-      cat={{ kind: 'Hệ thống', items: systems.map((x, i) => ({ href: `/he-thong/${x.slug}`, label: x.name, img: mediaUrl(x.image), meta: counts[i].totalDocs, on: x.id === sy.id })) }}
+      cat={{ kind: 'Hệ thống', items: systems.map((x) => ({ href: `/he-thong/${x.slug}`, label: x.name, img: mediaUrl(x.image), meta: bySystem[x.id] ?? 0, on: x.id === sy.id })) }}
       hero={
         <>
           <Crumb items={[['Phụ tùng theo hệ thống'], [sy.name]]} />
@@ -41,9 +39,9 @@ export default async function BySystem({ params, searchParams }: Props) {
       side={
         <div className="box">
           <span className="overline">Danh mục sản phẩm</span>
-          {systems.map((x, i) => (
+          {systems.map((x) => (
             <Link key={x.id} className={`side-item ${x.id === sy.id ? 'on' : ''}`} href={`/he-thong/${x.slug}`} aria-current={x.id === sy.id ? 'page' : undefined}>
-              {x.name}<span className="cnt">{counts[i].totalDocs}</span><Ic id="right" />
+              {x.name}<span className="cnt">{bySystem[x.id] ?? 0}</span><Ic id="right" />
             </Link>
           ))}
         </div>

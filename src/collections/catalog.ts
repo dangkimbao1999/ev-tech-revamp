@@ -1,10 +1,12 @@
 import type { CollectionConfig } from 'payload'
+import { flushHooks } from '../lib/revalidate'
 import { slugField } from '../lib/slug'
 
 const publicRead = { read: () => true }
 
 export const Vehicles: CollectionConfig = {
   slug: 'vehicles',
+  hooks: flushHooks,
   labels: { singular: 'Dòng xe', plural: 'Dòng xe' },
   admin: { useAsTitle: 'name', defaultColumns: ['name', 'order'], group: 'Danh mục' },
   defaultSort: 'order',
@@ -19,6 +21,7 @@ export const Vehicles: CollectionConfig = {
 
 export const Systems: CollectionConfig = {
   slug: 'systems',
+  hooks: flushHooks,
   labels: { singular: 'Hệ thống', plural: 'Hệ thống phụ tùng' },
   admin: { useAsTitle: 'name', defaultColumns: ['name', 'description', 'order'], group: 'Danh mục' },
   defaultSort: 'order',
@@ -34,6 +37,7 @@ export const Systems: CollectionConfig = {
 
 export const Products: CollectionConfig = {
   slug: 'products',
+  hooks: flushHooks,
   labels: { singular: 'Sản phẩm', plural: 'Sản phẩm' },
   admin: { useAsTitle: 'name', defaultColumns: ['name', 'sku', 'price', 'system', 'featured'], group: 'Danh mục' },
   access: publicRead,
@@ -66,6 +70,7 @@ export const Products: CollectionConfig = {
 
 export const Articles: CollectionConfig = {
   slug: 'articles',
+  hooks: flushHooks,
   labels: { singular: 'Bài viết', plural: 'Bài viết' },
   admin: { useAsTitle: 'title', defaultColumns: ['title', 'publishedAt'] },
   defaultSort: '-publishedAt',

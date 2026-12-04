@@ -1,3 +1,4 @@
+import { flushCatalog } from '../lib/revalidate'
 import type { GlobalConfig, UploadFieldSingleValidation } from 'payload'
 
 /** Home banner size. Fixed so an upload can't skew the hero (the default /img/hero-home.jpg is this size). */
@@ -16,6 +17,7 @@ export const validateHero: UploadFieldSingleValidation = async (value, { req }) 
 
 export const Settings: GlobalConfig = {
   slug: 'settings',
+  hooks: { afterChange: [flushCatalog] },
   label: 'Thông tin công ty',
   access: { read: () => true },
   fields: [
