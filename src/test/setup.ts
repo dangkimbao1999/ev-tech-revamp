@@ -6,6 +6,8 @@ import { afterEach, vi } from 'vitest'
 vi.mock('@payload-config', () => ({ default: {} }))
 // getPayload() returns whatever fake the test installed with usePayload().
 vi.mock('payload', async () => ({ getPayload: vi.fn(async () => (await import('./payload-slot')).slot.current) }))
+// No Next data cache in tests: cached fetchers run straight through.
+vi.mock('next/cache', () => ({ unstable_cache: (fn: unknown) => fn, revalidateTag: vi.fn() }))
 vi.mock('next/font/google', () => ({ Be_Vietnam_Pro: () => ({ variable: 'font-bvp', className: 'font' }) }))
 vi.mock('next/navigation', async () => (await import('./helpers')).navigationMock())
 vi.mock('next/link', () => ({

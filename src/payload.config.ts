@@ -33,6 +33,11 @@ export default buildConfig({
   db: postgresAdapter({
     pool: {
       connectionString: process.env.DATABASE_URL || '',
+      // Each serverless instance gets its own pool; pg's default of 10 per instance blew through
+      // Supabase pooler's 200-client cap (EMAXCONN) once link prefetching fanned out. Keep it small
+      // and drop idle clients fast so scaled-out instances don't hoard connections.
+      max: 3,
+      idleTimeoutMillis: 5_000,
     },
     // Dev pushes schema automatically; production applies src/migrations on boot.
     prodMigrations: migrations,
