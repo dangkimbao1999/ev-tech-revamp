@@ -76,7 +76,7 @@ export default async function Home() {
         <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
           <Rail
             head={<SecHead ov="Danh mục phụ tùng" t="Phụ tùng theo" h="hệ thống" />}
-            action={<Link className="link-arrow" href="/san-pham"><span>Xem tất cả<em className="lg-only"> phụ tùng</em></span><Ic id="arrow" /></Link>}
+            action={<Link className="link-arrow" href="/he-thong"><span>Xem tất cả<em className="lg-only"> phụ tùng</em></span><Ic id="arrow" /></Link>}
           >
             {systems.map((s, i) => {
               const img = mediaUrl(s.image)
