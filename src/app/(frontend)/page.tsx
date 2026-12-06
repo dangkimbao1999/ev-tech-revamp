@@ -53,7 +53,6 @@ export default async function Home() {
         <div className="wrap" style={{ display: 'flex', flexDirection: 'column', gap: 32 }}>
           <div className="head-row">
             <SecHead ov="Danh mục dòng xe" t="Chọn" h="dòng xe" />
-            <Link className="link-arrow" href="/san-pham"><span>Xem tất cả<em className="lg-only"> dòng xe</em></span><Ic id="arrow" /></Link>
           </div>
           <div className="grid5">
             {vehicles.map((v) => {
