@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     url('/', undefined, 1),
     url('/san-pham', undefined, 0.9),
+    url('/he-thong', undefined, 0.8),
     url('/gara-dai-ly', undefined, 0.8),
     url('/lien-he', undefined, 0.6),
     url('/bai-viet', undefined, 0.6),
