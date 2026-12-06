@@ -313,7 +313,7 @@ export function Catbar({ kind, items, sort, options }: { kind: string; items: Ca
 }
 
 /** Horizontal pager: swipe on touch, ‹ › buttons beside the heading on desktop. */
-export function Rail({ head, children }: { head: React.ReactNode; children: React.ReactNode }) {
+export function Rail({ head, action, children }: { head: React.ReactNode; action?: React.ReactNode; children: React.ReactNode }) {
   const track = useRef<HTMLDivElement>(null)
   const [edge, setEdge] = useState({ start: true, end: true })
   const sync = useCallback(() => {
@@ -330,12 +330,15 @@ export function Rail({ head, children }: { head: React.ReactNode; children: Reac
     <>
       <div className="head-row">
         {head}
-        {!(edge.start && edge.end) && (
-          <div className="rail-nav">
-            <button type="button" className="circle" aria-label="Trước" disabled={edge.start} onClick={() => go(-1)}><Ic id="left" /></button>
-            <button type="button" className="circle" aria-label="Tiếp" disabled={edge.end} onClick={() => go(1)}><Ic id="right" /></button>
-          </div>
-        )}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginLeft: 'auto' }}>
+          {action}
+          {!(edge.start && edge.end) && (
+            <div className="rail-nav">
+              <button type="button" className="circle" aria-label="Trước" disabled={edge.start} onClick={() => go(-1)}><Ic id="left" /></button>
+              <button type="button" className="circle" aria-label="Tiếp" disabled={edge.end} onClick={() => go(1)}><Ic id="right" /></button>
+            </div>
+          )}
+        </div>
       </div>
       <div className="rail" ref={track} onScroll={sync}>{children}</div>
     </>
