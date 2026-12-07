@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { Crumb, EmptyList, Listing, SecHead } from '@/components/shared'
 import { Ic } from '@/components/store'
-import { andWhere, getCounts, getNav, type ListSP, mediaUrl } from '@/lib/data'
+import { andWhere, getCounts, getNav, type ListSP } from '@/lib/data'
 import { seo } from '@/lib/seo'
 
 export async function generateMetadata({ searchParams }: { searchParams: ListSP }) {
@@ -18,7 +18,6 @@ export default async function AllSystems({ searchParams }: { searchParams: ListS
       sp={sp}
       basePath="/he-thong"
       label="Tất cả phụ tùng"
-      cat={{ kind: 'Hệ thống', items: systems.map((x) => ({ href: `/he-thong/${x.slug}`, label: x.name, img: mediaUrl(x.image), meta: bySystem[x.id] ?? 0, on: false })) }}
       hero={
         <>
           <Crumb items={[['Phụ tùng theo hệ thống']]} />
